@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataLeadLab — Done-For-You AI Lead &amp; Automation Systems for B2B Teams</title>
+  <meta name="description" content="Custom Python data pipelines, master email & domain deduplication, 3-layer verification (<2% bounce), and ban-safe outreach automation synced directly to your CRM." />
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#0B1120',
+              900: '#0F172A',
+              800: '#1E293B',
+            },
+            brand: {
+              cyan: '#06B6D4',
+              blue: '#3B82F6',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle technical grid pattern for dark hero & CTA backgrounds */
+    .bg-tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Smooth accordion transition */
+    .faq-content {
+      transition: max-height 0.25s ease-out, opacity 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased bg-slate-50 text-slate-900 selection:bg-cyan-500/20 selection:text-cyan-900">
+
+  <!-- =========================================================
+       1. STICKY TOP NAVIGATION
+  ========================================================== -->
+  <header class="sticky top-0 z-50 bg-navy-950/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo & Wordmark -->
+        <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 p-0.5 shadow-lg shadow-cyan-500/20">
+            <div class="w-full h-full rounded-[7px] bg-navy-950 flex items-center justify-center">
+              <!-- Minimal Geometric Node/Data Logo SVG -->
+              <svg class="w-5 h-5 text-cyan-400 group-hover:scale-105 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="6" cy="6" r="2.5"></circle>
+                <circle cx="18" cy="6" r="2.5"></circle>
+                <circle cx="12" cy="18" r="2.5"></circle>
+                <line x1="8.2" y1="7.2" x2="10.8" y2="15.8"></line>
+                <line x1="15.8" y1="7.2" x2="13.2" y2="15.8"></line>
+                <line x1="8.5" y1="6" x2="15.5" y2="6"></line>
+              </svg>
+            </div>
+          </div>
+          <span class="text-white font-bold text-lg tracking-tight">DataLeadLab</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#how-it-works" class="hover:text-cyan-400 transition-colors">How It Works</a>
+          <a href="#sample-output" class="hover:text-cyan-400 transition-colors">Sample Output</a>
+          <a href="#services" class="hover:text-cyan-400 transition-colors">Services</a>
+          <a href="#faq" class="hover:text-cyan-400 transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Desktop CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <a href="#request-sample" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-semibold text-navy-950 bg-cyan-400 hover:bg-cyan-300 transition-colors shadow-sm shadow-cyan-400/20">
+            Get Free 15-Row Sample
+          </a>
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-navy-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+      <a href="#how-it-works" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">How It Works</a>
+      <a href="#sample-output" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Sample Output</a>
+      <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Services</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">FAQ</a>
+      <a href="#request-sample" class="mobile-nav-link mt-2 block w-full text-center px-4 py-3 rounded-lg text-sm font-semibold text-navy-950 bg-cyan-400 hover:bg-cyan-300">
+        Get Free 15-Row Sample
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HERO SECTION
+    ========================================================== -->
+    <section class="relative overflow-hidden bg-navy-950 bg-tech-grid text-white pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <!-- Subtle Ambient Glow -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[38rem] h-[20rem] rounded-full bg-cyan-500/15 blur-3xl"></div>
+
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <!-- Top Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-medium mb-6 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          <span>3-Layer Verified B2B Pipelines &bull; &lt;2% Bounce Guarantee</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] max-w-4xl mx-auto">
+          Stop Burning Domains on <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">Unverified Lead Lists.</span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="mt-6 text-base sm:text-lg lg:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
+          <strong class="text-white font-semibold">Done-For-You AI Lead &amp; Automation Systems for B2B Teams.</strong>
+          Custom Python data pipelines, master email &amp; domain deduplication, 3-layer verification (&lt;2% bounce), and ban-safe outreach automation synced directly to your CRM.
+        </p>
+
+        <!-- Dual CTAs -->
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="#request-sample" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-base font-semibold text-navy-950 bg-cyan-400 hover:bg-cyan-300 transition-all shadow-lg shadow-cyan-500/20">
+            <span>Request Free 15-Row Sample</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+          </a>
+          <a href="#sample-output" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-base font-semibold text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700 transition-all">
+            <span>See Sample Data</span>
+          </a>
+        </div>
+
+        <!-- 3 Concise Metric Callouts (Zero Fake Client Counts) -->
+        <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+          <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-4 text-center">
+            <div class="text-xl sm:text-2xl font-bold text-cyan-400">&lt;2% Bounce Rate</div>
+            <div class="mt-1 text-xs sm:text-sm text-slate-400">Protects domain &amp; inbox reputation</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-4 text-center">
+            <div class="text-xl sm:text-2xl font-bold text-white">3-Layer Verification</div>
+            <div class="mt-1 text-xs sm:text-sm text-slate-400">Syntax, DNS/MX &amp; mailbox API checks</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-4 text-center">
+            <div class="text-xl sm:text-2xl font-bold text-blue-400">100% Ban-Safe Workflows</div>
+            <div class="mt-1 text-xs sm:text-sm text-slate-400">Throttled outreach &amp; master dedup</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. INTERACTIVE SAMPLE OUTPUT PREVIEW ("WHAT YOU ACTUALLY GET")
+    ========================================================== -->
+    <section id="sample-output" class="py-16 sm:py-24 bg-white border-b border-slate-200/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-cyan-600">What You Actually Get</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+            Clean, CRM-Ready Data. Zero Guesswork.
+          </h2>
+          <p class="mt-3 text-slate-600 text-base">
+            Every row is extracted via custom Python scripts, deduplicated against your existing CRM by email and root domain, and verified across three layers before delivery.
+          </p>
+        </div>
+
+        <!-- Interactive Filter Tabs -->
+        <div class="mt-8 flex flex-wrap items-center gap-2" role="tablist" aria-label="Sample Data Regions">
+          <button type="button" data-region="us" class="sample-tab px-4 py-2.5 rounded-lg text-sm font-semibold transition-all bg-navy-950 text-white shadow-sm">
+            US SaaS Founders
+          </button>
+          <button type="button" data-region="uk" class="sample-tab px-4 py-2.5 rounded-lg text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+            UK Digital Agencies
+          </button>
+          <button type="button" data-region="in" class="sample-tab px-4 py-2.5 rounded-lg text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+            India B2B Services
+          </button>
+        </div>
+
+        <!-- Spreadsheet / CRM Preview Card -->
+        <div class="mt-5 rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/50 overflow-hidden">
+          <!-- Window Top Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-900 text-slate-300 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span id="sheetFilename" class="ml-2 font-mono text-slate-200">us_saas_founders_verified_ready.csv</span>
+            </div>
+            <div class="flex items-center gap-3 font-mono text-[11px]">
+              <span class="text-emerald-400">&bull; Bounce Risk: &lt;1.4%</span>
+              <span class="hidden sm:inline text-cyan-400">&bull; Domain Dedup: Active</span>
+            </div>
+          </div>
+
+          <!-- Responsive Table Container -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <th class="py-3.5 px-4">Company</th>
+                  <th class="py-3.5 px-4">Decision Maker</th>
+                  <th class="py-3.5 px-4">Role</th>
+                  <th class="py-3.5 px-4">Verified Email (Masked)</th>
+                  <th class="py-3.5 px-4">Layer 1–3 Status</th>
+                  <th class="py-3.5 px-4">Dedup</th>
+                </tr>
+              </thead>
+              <tbody id="sampleTableBody" class="divide-y divide-slate-100 text-sm text-slate-700">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Bottom Bar -->
+          <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Showing anonymized preview rows. Delivered as CSV / Excel or synced directly to your CRM.</span>
+            <a href="#request-sample" class="font-semibold text-cyan-700 hover:text-cyan-800 inline-flex items-center gap-1">
+              Get 15 unmasked rows for your niche &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. HOW THE 4-STEP PIPELINE WORKS
+    ========================================================== -->
+    <section id="how-it-works" class="py-16 sm:py-24 bg-slate-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-wider text-cyan-600">The Engineering Behind the Data</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+            How Our 4-Step Pipeline Works
+          </h2>
+          <p class="mt-3 text-slate-600 text-base">
+            Built for accuracy and deliverability—not cheap, recycled databases.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Step 1 -->
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-700 font-bold flex items-center justify-center text-sm border border-cyan-100">
+              01
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">Custom Python Extraction</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Multi-source B2B scraping tailored to your exact ICP, niche, and geography (India, US, UK, or Global) so you reach active decision-makers.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 font-bold flex items-center justify-center text-sm border border-blue-100">
+              02
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">Master Deduplication</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Fast O(1) hash-set deduplication on both normalized email and root domain against your existing CRM—so you never pitch the same company twice.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 font-bold flex items-center justify-center text-sm border border-emerald-100">
+              03
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">3-Layer Verification</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Syntax &amp; hygiene filtering &rarr; live DNS/MX record checks &rarr; mailbox-level API validation to strip dead inboxes and hold bounces under 2%.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 font-bold flex items-center justify-center text-sm border border-indigo-100">
+              04
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">Ban-Safe Outreach &amp; Sync</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Throttled SMTP sending with randomized intervals, automated Day +3 &amp; Day +7 follow-ups, and clean Excel/CRM status updates.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. CORE SERVICES (3 CLEAN CARDS)
+    ========================================================== -->
+    <section id="services" class="py-16 sm:py-24 bg-white border-t border-slate-200/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-wider text-cyan-600">Core Services</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+            Built for Predictable B2B Pipeline
+          </h2>
+          <p class="mt-3 text-slate-600 text-base">
+            Outcome-focused systems designed for founders, agencies, and lean sales teams.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Service 1 -->
+          <div class="flex flex-col justify-between rounded-2xl bg-slate-50 border border-slate-200 p-7 hover:border-cyan-400/60 transition-colors">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-navy-950 text-cyan-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              </div>
+              <h3 class="mt-5 text-xl font-bold text-slate-900">Verified B2B Lead Pipelines</h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                Recurring or on-demand verified decision-maker lists built fresh for your target niche and region.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2"><span class="text-cyan-600 font-bold">&#10003;</span> Freshly sourced founder &amp; buyer contacts</li>
+                <li class="flex items-start gap-2"><span class="text-cyan-600 font-bold">&#10003;</span> Email + root domain deduplication</li>
+                <li class="flex items-start gap-2"><span class="text-cyan-600 font-bold">&#10003;</span> 3-layer verified (&lt;2% bounce rate)</li>
+              </ul>
+            </div>
+            <a href="#request-sample" class="mt-7 inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-900 bg-white border border-slate-300 hover:border-slate-400 transition-colors">
+              Test with Free Sample
+            </a>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="flex flex-col justify-between rounded-2xl bg-navy-950 text-white border border-slate-800 p-7 shadow-xl shadow-slate-900/10 relative overflow-hidden">
+            <div class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/30 text-cyan-300 text-[11px] font-semibold">
+              Most Popular
+            </div>
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-cyan-400/15 text-cyan-400 flex items-center justify-center border border-cyan-400/20">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+              </div>
+              <h3 class="mt-5 text-xl font-bold text-white">Custom Python Scrapers &amp; Data Automation</h3>
+              <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                Production-ready scripts, REST APIs, and automated sheet/CRM syncs that replace hours of manual research.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-slate-200">
+                <li class="flex items-start gap-2"><span class="text-cyan-400 font-bold">&#10003;</span> Resilient multi-source Python pipelines</li>
+                <li class="flex items-start gap-2"><span class="text-cyan-400 font-bold">&#10003;</span> Automated cleaning, enrichment &amp; exports</li>
+                <li class="flex items-start gap-2"><span class="text-cyan-400 font-bold">&#10003;</span> Direct Google Sheets, Excel, or CRM sync</li>
+              </ul>
+            </div>
+            <a href="#request-sample" class="mt-7 inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-navy-950 bg-cyan-400 hover:bg-cyan-300 transition-colors">
+              Request Custom Pipeline
+            </a>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="flex flex-col justify-between rounded-2xl bg-slate-50 border border-slate-200 p-7 hover:border-cyan-400/60 transition-colors">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-navy-950 text-cyan-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+              </div>
+              <h3 class="mt-5 text-xl font-bold text-slate-900">Done-For-You AI Outreach Ops</h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                Complete technical outreach setup so your emails land in the primary inbox and your social accounts stay safe.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2"><span class="text-cyan-600 font-bold">&#10003;</span> Domain hygiene (SPF, DKIM, DMARC setup)</li>
+                <li class="flex items-start gap-2"><span class="text-cyan-600 font-bold">&#10003;</span> Throttled cold email + Day +3 / +7 sequences</li>
+                <li class="flex items-start gap-2"><span class="text-cyan-600 font-bold">&#10003;</span> Ban-safe multi-channel workflow guardrails</li>
+              </ul>
+            </div>
+            <a href="#request-sample" class="mt-7 inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-900 bg-white border border-slate-300 hover:border-slate-400 transition-colors">
+              Book Outreach Audit
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. INTERACTIVE "REQUEST YOUR FREE 15-ROW VERIFIED SAMPLE" FORM
+            (ZERO-BACKEND STATIC COMPATIBLE)
+    ========================================================== -->
+    <section id="request-sample" class="py-16 sm:py-24 bg-navy-950 bg-tech-grid text-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Zero Risk Proof</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Request Your Free 15-Row Verified Sample
+          </h2>
+          <p class="mt-3 text-slate-300 text-base">
+            Tell us your target niche and region. We will pull, deduplicate, and 3-layer verify 15 real decision-maker rows so you can inspect the quality before spending a rupee or dollar.
+          </p>
+        </div>
+
+        <div class="mt-10 rounded-2xl bg-slate-900/95 border border-slate-800 p-6 sm:p-8 shadow-2xl">
+          <form id="sampleForm" class="space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="reqName" class="block text-sm font-medium text-slate-200 mb-1.5">Your Name <span class="text-cyan-400">*</span></label>
+                <input id="reqName" name="name" type="text" required placeholder="e.g., Rahul Sharma"
+                  class="w-full rounded-xl bg-navy-950 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 focus:outline-none" />
+              </div>
+              <div>
+                <label for="reqEmail" class="block text-sm font-medium text-slate-200 mb-1.5">Work Email <span class="text-cyan-400">*</span></label>
+                <input id="reqEmail" name="email" type="email" required placeholder="you@company.com"
+                  class="w-full rounded-xl bg-navy-950 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="reqCompany" class="block text-sm font-medium text-slate-200 mb-1.5">Company Name <span class="text-cyan-400">*</span></label>
+                <input id="reqCompany" name="company" type="text" required placeholder="e.g., Acme Digital"
+                  class="w-full rounded-xl bg-navy-950 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 focus:outline-none" />
+              </div>
+              <div>
+                <label for="reqLocation" class="block text-sm font-medium text-slate-200 mb-1.5">Target Location <span class="text-cyan-400">*</span></label>
+                <select id="reqLocation" name="location" required
+                  class="w-full rounded-xl bg-navy-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 focus:outline-none">
+                  <option value="India">India</option>
+                  <option value="United States">United States</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="Global / Multi-Region">Global / Multi-Region</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="reqNiche" class="block text-sm font-medium text-slate-200 mb-1.5">Target Niche / Industry <span class="text-cyan-400">*</span></label>
+              <input id="reqNiche" name="niche" type="text" required placeholder="e.g., B2B SaaS Founders, E-commerce Agencies, Real Estate Developers"
+                class="w-full rounded-xl bg-navy-950 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="reqNotes" class="block text-sm font-medium text-slate-200 mb-1.5">Optional Notes (Job Titles, Company Size, or Source URLs)</label>
+              <textarea id="reqNotes" name="notes" rows="3" placeholder="Any specific titles (Founder, CEO, Head of Growth) or automation needs..."
+                class="w-full rounded-xl bg-navy-950 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 focus:outline-none"></textarea>
+            </div>
+
+            <!-- Inline Validation Error Box -->
+            <div id="formError" class="hidden rounded-xl bg-rose-500/10 border border-rose-500/30 px-4 py-3 text-sm text-rose-300"></div>
+
+            <button type="submit"
+              class="w-full py-3.5 px-6 rounded-xl text-base font-semibold text-navy-950 bg-cyan-400 hover:bg-cyan-300 transition-colors shadow-lg shadow-cyan-500/20">
+              Generate &amp; Send Sample Request
+            </button>
+          </form>
+
+          <!-- Confirmation Panel (Shown after valid submit) -->
+          <div id="confirmationPanel" class="hidden mt-6 rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-5 space-y-4">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white">Request Ready to Send</h3>
+                <p class="mt-1 text-sm text-slate-300">
+                  Your email client should open automatically. If it didn't open on your device, copy the formatted details below or click the direct email button.
+                </p>
+              </div>
+            </div>
+
+            <pre id="formattedSummary" class="rounded-lg bg-navy-950 border border-slate-800 p-3.5 text-xs text-slate-300 font-mono whitespace-pre-wrap overflow-x-auto"></pre>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button id="copyRequestBtn" type="button"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition-colors">
+                <span id="copyBtnLabel">Copy Request Details</span>
+              </button>
+              <a id="directMailtoLink" href="mailto:saurav.ranjan@dataleadlab.com"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition-colors">
+                Email saurav.ranjan@dataleadlab.com
+              </a>
+            </div>
+
+            <!-- =========================================================
+                 OPTIONAL WHATSAPP BUSINESS BUTTON (10-SECOND ACTIVATION)
+                 To enable:
+                 1. In the <script> below, set WHATSAPP_NUMBER = "91XXXXXXXXXX" (country code + number, no + or spaces).
+                 2. The button below will automatically appear with the pre-filled sample request!
+            ========================================================== -->
+            <div id="whatsappBtnWrapper" class="hidden pt-1">
+              <a id="whatsappDirectLink" href="#" target="_blank" rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-navy-950 transition-colors">
+                Send Instantly via WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. BRIEF FAQ ACCORDION (4 SHARP B2B QUESTIONS)
+    ========================================================== -->
+    <section id="faq" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-cyan-600">FAQ</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+            Common Questions
+          </h2>
+        </div>
+
+        <div class="mt-10 divide-y divide-slate-200 border-t border-b border-slate-200">
+          <!-- FAQ 1 -->
+          <div class="py-5">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between text-left gap-4 focus:outline-none">
+              <span class="text-base font-semibold text-slate-900">How do you keep bounce rates under 2%?</span>
+              <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div class="faq-content max-h-0 opacity-0 overflow-hidden">
+              <p class="pt-3 text-sm text-slate-600 leading-relaxed">
+                Every lead passes through a strict 3-layer pipeline: Layer 1 removes syntax errors, role-based traps, and disposable domains; Layer 2 verifies live DNS and MX mail server records; Layer 3 performs mailbox-level API validation so dead or catch-all risky addresses are filtered out before you ever hit send.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="py-5">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between text-left gap-4 focus:outline-none">
+              <span class="text-base font-semibold text-slate-900">Why not just buy a static list or use raw AI scrapers?</span>
+              <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div class="faq-content max-h-0 opacity-0 overflow-hidden">
+              <p class="pt-3 text-sm text-slate-600 leading-relaxed">
+                Static databases decay quickly and are spammed by thousands of other teams, while raw AI scrapers return unverified emails, duplicates, and broken fields. We deliver freshly extracted, domain-deduplicated, 3-layer verified pipelines synced cleanly to your CRM so your domain reputation stays intact.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="py-5">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between text-left gap-4 focus:outline-none">
+              <span class="text-base font-semibold text-slate-900">How fast do I get my free 15-row sample?</span>
+              <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div class="faq-content max-h-0 opacity-0 overflow-hidden">
+              <p class="pt-3 text-sm text-slate-600 leading-relaxed">
+                Typically within 2 to 6 business hours (and always within 24 hours). You receive a clean CSV/Excel sheet with 15 unmasked, verified decision-makers matching your exact target niche and geography.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="py-5">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between text-left gap-4 focus:outline-none">
+              <span class="text-base font-semibold text-slate-900">Do you work with both Indian and US/UK B2B teams?</span>
+              <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div class="faq-content max-h-0 opacity-0 overflow-hidden">
+              <p class="pt-3 text-sm text-slate-600 leading-relaxed">
+                Yes. We build B2B lead pipelines and outreach automation systems for founders, agencies, and sales teams across India, the United States, the United Kingdom, and global markets, with timezone-aware sending schedules.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       8. CLEAN FOOTER
+  ========================================================== -->
+  <footer class="bg-navy-950 text-slate-400 border-t border-slate-800 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+        <span class="text-white font-bold">DataLeadLab</span>
+        <span class="hidden sm:inline text-slate-600">&bull;</span>
+        <span>Founded by Saurav Ranjan</span>
+        <span class="hidden sm:inline text-slate-600">&bull;</span>
+        <a href="mailto:saurav.ranjan@dataleadlab.com" class="text-cyan-400 hover:text-cyan-300 transition-colors">
+          saurav.ranjan@dataleadlab.com
+        </a>
+      </div>
+      <div class="text-xs text-slate-500">
+        &copy; 2026 DataLeadLab. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE JAVASCRIPT (TABS, FORM, CLIPBOARD, FAQ, MENU)
+  ========================================================== -->
+  <script>
+    (function () {
+      // =========================================================
+      // WHATSAPP QUICK-ACTIVATE CONFIG
+      // Replace "" with your WhatsApp Business number including country code
+      // Example: const WHATSAPP_NUMBER = "919876543210";
+      // =========================================================
+      const WHATSAPP_NUMBER = "";
+      const CONTACT_EMAIL = "saurav.ranjan@dataleadlab.com";
+
+      // 1. Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const menuIconOpen = document.getElementById("menuIconOpen");
+      const menuIconClose = document.getElementById("menuIconClose");
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener("click", function () {
+          const isHidden = mobileMenu.classList.toggle("hidden");
+          menuIconOpen.classList.toggle("hidden", !isHidden);
+          menuIconClose.classList.toggle("hidden", isHidden);
+        });
+
+        document.querySelectorAll(".mobile-nav-link").forEach(function (link) {
+          link.addEventListener("click", function () {
+            mobileMenu.classList.add("hidden");
+            menuIconOpen.classList.remove("hidden");
+            menuIconClose.classList.add("hidden");
+          });
+        });
+      }
+
+      // 2. Interactive Sample Data Preview
+      const sampleDatasets = {
+        us: {
+          filename: "us_saas_founders_verified_ready.csv",
+          rows: [
+            { company: "MetricFlow AI", person: "D. Carter", role: "Co-Founder & CEO", email: "d***@metricflow.io", status: "Valid • MX + API Pass", dedup: "Unique" },
+            { company: "CloudLedger HQ", person: "M. Alvarez", role: "Founder", email: "m***@cloudledger.co", status: "Valid • MX + API Pass", dedup: "Unique" },
+            { company: "StackPulse Systems", person: "R. Bennett", role: "VP of Growth", email: "r***@stackpulse.com", status: "Valid • MX + API Pass", dedup: "Unique" },
+            { company: "RelayOps Cloud", person: "S. Patel", role: "Head of Sales", email: "s***@relayops.ai", status: "Valid • MX + API Pass", dedup: "Unique" }
+          ]
+        },
+        uk: {
+          filename: "uk_digital_agencies_verified_ready.csv",
+          rows: [
+            { company: "Northbridge Digital", person: "O. Hughes", role: "Managing Director", email: "o***@northbridgedigital.co.uk", status: "Valid • MX + API Pass", dedup: "Unique" },
+            { company: "Thames Growth Studio", person: "E. Clarke", role: "Founder", email: "e***@thamesgrowth.uk", status: "Valid • MX + API Pass", dedup: "Unique" },
+            { company: "Kestrel Performance", person: "J. Wright", role: "Client Partner", email: "j***@kestrelperf.co.uk", status: "Valid • MX + API Pass", dedup: "Unique" },
+            { company: "Brightline Creative", person: "H. Davies", role: "Director", email: "h***@brightlineagency.uk", status: "Valid • MX + API Pass", dedup: "Unique" }
+          ]
+        },
+        in: {
+          filename: "india_b2b_services_verified_ready.csv",
+          rows: [
+            { company: "Nexora Tech Solutions", person: "A. Verma", role: "Founder & Director", email: "a***@nexoratech.in", status: "Valid • MX + API Pass", dedup: "Unique" },
+            { company: "ScaleCraft Media", person: "R. Malhotra", role: "Co-Founder", email: "r***@scalecraft.co.in", status: "Valid • MX + API Pass", dedup: "Unique" },
+            { company: "Vanguard Logistics B2B", person: "P. Nair", role: "Head of Operations", email: "p***@vanguardb2b.in", status: "Valid • MX + API Pass", dedup: "Unique" },
+            { company: "FinEdge Advisory", person: "K. Mehta", role: "Managing Partner", email: "k***@finedgeadvisory.in", status: "Valid • MX + API Pass", dedup: "Unique" }
+          ]
+        }
+      };
+
+      const tableBody = document.getElementById("sampleTableBody");
+      const sheetFilename = document.getElementById("sheetFilename");
+      const sampleTabs = document.querySelectorAll(".sample-tab");
+
+      function renderSampleRows(regionKey) {
+        const dataset = sampleDatasets[regionKey] || sampleDatasets.us;
+        sheetFilename.textContent = dataset.filename;
+        tableBody.innerHTML = dataset.rows.map(function (row) {
+          return (
+            '<tr class="hover:bg-slate-50/80 transition-colors">' +
+              '<td class="py-3.5 px-4 font-semibold text-slate-900">' + row.company + '</td>' +
+              '<td class="py-3.5 px-4 text-slate-700">' + row.person + '</td>' +
+              '<td class="py-3.5 px-4 text-slate-600">' + row.role + '</td>' +
+              '<td class="py-3.5 px-4 font-mono text-xs text-slate-700">' + row.email + '</td>' +
+              '<td class="py-3.5 px-4">' +
+                '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">' +
+                  '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>' + row.status +
+                '</span>' +
+              '</td>' +
+              '<td class="py-3.5 px-4">' +
+                '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-50 text-cyan-700 border border-cyan-200">' + row.dedup + '</span>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      sampleTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          sampleTabs.forEach(function (t) {
+            t.classList.remove("bg-navy-950", "text-white", "shadow-sm");
+            t.classList.add("bg-slate-100", "text-slate-700");
+          });
+          tab.classList.remove("bg-slate-100", "text-slate-700");
+          tab.classList.add("bg-navy-950", "text-white", "shadow-sm");
+          renderSampleRows(tab.getAttribute("data-region"));
+        });
+      });
+
+      // Render default US SaaS sample on load
+      renderSampleRows("us");
+
+      // 3. Static Sample Request Form (Mailto + Copy + Optional WhatsApp)
+      const sampleForm = document.getElementById("sampleForm");
+      const formError = document.getElementById("formError");
+      const confirmationPanel = document.getElementById("confirmationPanel");
+      const formattedSummary = document.getElementById("formattedSummary");
+      const directMailtoLink = document.getElementById("directMailtoLink");
+      const copyRequestBtn = document.getElementById("copyRequestBtn");
+      const copyBtnLabel = document.getElementById("copyBtnLabel");
+      const whatsappBtnWrapper = document.getElementById("whatsappBtnWrapper");
+      const whatsappDirectLink = document.getElementById("whatsappDirectLink");
+
+      let lastSummaryText = "";
+
+      sampleForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        formError.classList.add("hidden");
+
+        const name = document.getElementById("reqName").value.trim();
+        const email = document.getElementById("reqEmail").value.trim();
+        const company = document.getElementById("reqCompany").value.trim();
+        const location = document.getElementById("reqLocation").value.trim();
+        const niche = document.getElementById("reqNiche").value.trim();
+        const notes = document.getElementById("reqNotes").value.trim() || "None";
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!name || !email || !company || !niche) {
+          formError.textContent = "Please fill in all required fields (Name, Work Email, Company, and Target Niche).";
+          formError.classList.remove("hidden");
+          return;
+        }
+        if (!emailPattern.test(email)) {
+          formError.textContent = "Please enter a valid work email address.";
+          formError.classList.remove("hidden");
+          return;
+        }
+
+        const subject = "Free 15-Row Verified Sample Request — " + company;
+        const bodyText =
+          "Hi Saurav,\n\n" +
+          "I would like to request a free 15-row verified B2B lead sample from DataLeadLab.\n\n" +
+          "Name: " + name + "\n" +
+          "Work Email: " + email + "\n" +
+          "Company: " + company + "\n" +
+          "Target Niche: " + niche + "\n" +
+          "Target Location: " + location + "\n" +
+          "Notes: " + notes + "\n";
+
+        lastSummaryText = bodyText;
+        formattedSummary.textContent = bodyText;
+
+        const mailtoHref =
+          "mailto:" + CONTACT_EMAIL +
+          "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(bodyText);
+
+        directMailtoLink.setAttribute("href", mailtoHref);
+
+        if (WHATSAPP_NUMBER && WHATSAPP_NUMBER.trim().length > 5) {
+          whatsappDirectLink.setAttribute(
+            "href",
+            "https://wa.me/" + WHATSAPP_NUMBER.trim() + "?text=" + encodeURIComponent(bodyText)
+          );
+          whatsappBtnWrapper.classList.remove("hidden");
+        }
+
+        confirmationPanel.classList.remove("hidden");
+        confirmationPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+        // Attempt to open user's default email client
+        window.location.href = mailtoHref;
+      });
+
+      // Safe clipboard copy using execCommand for full static/iFrame compatibility
+      copyRequestBtn.addEventListener("click", function () {
+        if (!lastSummaryText) return;
+        const tempTextarea = document.createElement("textarea");
+        tempTextarea.value = lastSummaryText;
+        tempTextarea.style.position = "fixed";
+        tempTextarea.style.opacity = "0";
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        try {
+          document.execCommand("copy");
+          copyBtnLabel.textContent = "Copied to Clipboard!";
+          setTimeout(function () {
+            copyBtnLabel.textContent = "Copy Request Details";
+          }, 2200);
+        } catch (err) {
+          copyBtnLabel.textContent = "Select & Copy Above";
+        }
+        document.body.removeChild(tempTextarea);
+      });
+
+      // 4. FAQ Accordion
+      document.querySelectorAll(".faq-toggle").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const content = btn.nextElementSibling;
+          const icon = btn.querySelector(".faq-icon");
+          const isOpen = content.style.maxHeight && content.style.maxHeight !== "0px";
+
+          // Close all others for a clean accordion
+          document.querySelectorAll(".faq-content").forEach(function (c) {
+            c.style.maxHeight = "0px";
+            c.classList.add("opacity-0");
+          });
+          document.querySelectorAll(".faq-icon").forEach(function (i) {
+            i.classList.remove("rotate-180");
+          });
+
+          if (!isOpen) {
+            content.style.maxHeight = content.scrollHeight + "px";
+            content.classList.remove("opacity-0");
+            icon.classList.add("rotate-180");
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
